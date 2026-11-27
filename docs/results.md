@@ -1,5 +1,10 @@
 # Results and experiment history
 
+## 2026-11-27 — H200 DeepSeek-V4.1-Flash reference
+
+[DFly2 and DSpark benchmark reference](DSV41_DFLY2_H200_REFERENCE.md). These
+measurements were taken on the separate eight-H200 node.
+
 ## 2026-10-14 — setup only
 
 - Captured the existing TP4/EP4 Qwen3.8-Flash-Next-FP8 configuration without changes.

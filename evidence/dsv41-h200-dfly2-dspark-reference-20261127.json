@@ -1,0 +1,65 @@
+{
+  "date_utc": "2026-11-27",
+  "node": {
+    "gpu": "NVIDIA H200",
+    "gpu_count": 8
+  },
+  "target": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "revision": "1bae0e1088993b9b82de08f59de5be5a34e42170",
+    "context_tokens": 409600,
+    "max_running_requests": 16,
+    "tp": 8,
+    "ep": 8,
+    "hicache": true,
+    "verify_block_tokens": 6
+  },
+  "short_coding": {
+    "sampling_temperature": 0,
+    "output_cap_tokens": 1024,
+    "ignore_eos": false,
+    "rates": "client-observed aggregate output tokens per second",
+    "dfly2": {
+      "sglang_commit": "82308b9d9e1685aa9404272cc499c4c195610913",
+      "drafter": "AngelSlim/DS-V4.1-Flash-DFly2-B6",
+      "drafter_revision": "d08e55a6897b1974307ea9771038838de5986e66",
+      "c1_rounds": [247.272, 234.078],
+      "c4_rounds": [622.129, 620.091],
+      "c16_rounds": [1640.076, 1858.596],
+      "c16_peak_running": 16,
+      "c16_peak_waiting": 15,
+      "retractions": 0,
+      "request_failures": 0
+    },
+    "dspark_nov27": {
+      "sglang_commit": "da64c5cbb8cf6bfd39be19da43573fdfd484c43a",
+      "c1_rounds": [174.655, 193.338],
+      "c4_rounds": [409.718, 377.52]
+    },
+    "dspark_oct19": {
+      "c1_median": 181.1,
+      "c4_median": 414.0,
+      "c16_median": 643.4,
+      "source": "https://github.com/tedngai/H200-Node-Config/blob/baedb5a8a4fb07423fa1860bf6ad5b23ac1a23f4/evidence/phase2b-summary-20261019T020600Z.json"
+    }
+  },
+  "dfly2_validation": {
+    "cold_startup_seconds": 1156.99,
+    "chat_reasoning_and_tool_round_trip": "passed",
+    "sampled_two_turn_sql": {"passed": true, "wall_seconds": 14.113},
+    "warm_c4_64k": {
+      "cold_all_recalled": true,
+      "cached_input_tokens_per_request": 63744,
+      "forced_output_tokens_per_request": 1024,
+      "aggregate_tokens_per_second": 769.635
+    },
+    "cold_c1_400k": {
+      "uncached_input_tokens": 399973,
+      "cached_input_tokens": 0,
+      "recalled_all_three_codes": true,
+      "ttft_seconds": 13.845
+    }
+  },
+  "same_image_dspark_control": "cancelled during startup to proceed with DFly2 promotion",
+  "qualification": "Cross-build and historical comparisons. No H100 performance or deployment claim."
+}
